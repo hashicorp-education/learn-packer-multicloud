@@ -56,6 +56,18 @@ source "azure-arm" "ubuntu-lts" {
   }
 }
 
+# HCP Packer settings
+hcp_packer_registry {
+  bucket_name = "learn-packer-multicloud-hashicups"
+  description = <<EOT
+This is an image for HashiCups.
+  EOT
+
+  bucket_labels = {
+    "hashicorp-learn" = "learn-packer-multicloud-hashicups",
+  }
+}
+
 build {
   source "source.amazon-ebs.ubuntu-lts" {
     name = "hashicups"
@@ -78,17 +90,5 @@ build {
     scripts = [
       "setup-deps-hashicups.sh"
     ]
-  }
-
-  # HCP Packer settings
-  hcp_packer_registry {
-    bucket_name = "learn-packer-multicloud-hashicups"
-    description = <<EOT
-This is an image for HashiCups.
-    EOT
-
-    bucket_labels = {
-      "hashicorp-learn" = "learn-packer-multicloud-hashicups",
-    }
   }
 }
